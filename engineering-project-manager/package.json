@@ -4,7 +4,7 @@
   "private": true,
   "description": "Persian engineering project manager Android app",
   "scripts": {
-    "build": "echo Static app ready",
+    "build": "mkdir -p www && cp index.html www/index.html",
     "android:add": "npx cap add android",
     "android:sync": "npx cap sync android"
   },

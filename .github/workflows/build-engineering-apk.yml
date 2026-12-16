@@ -24,7 +24,23 @@ jobs:
       - run: npm run build
       - run: npx cap add android
       - run: npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Configure Maven Central mirror and retry settings
+        run: |
+          mkdir -p "$HOME/.gradle"
+          cat > "$HOME/.gradle/init.gradle" <<'EOF'
+          allprojects {
+              repositories {
+                  all { repo ->
+                      if (repo instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository &&
+                          repo.url.toString().contains("repo.maven.apache.org/maven2")) {
+                          repo.setUrl("https://maven-central.storage-download.googleapis.com/maven2")
+                      }
+                  }
+              }
+          }
+          EOF
+      - name: Build debug APK
+        run: cd android && chmod +x gradlew && ./gradlew --no-daemon --max-workers=2 --retry 3 assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: engineering-project-manager-debug-apk

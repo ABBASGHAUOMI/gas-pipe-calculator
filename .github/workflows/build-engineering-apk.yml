@@ -40,7 +40,7 @@ jobs:
           }
           EOF
       - name: Build debug APK
-        run: cd android && chmod +x gradlew && ./gradlew --no-daemon --max-workers=2 --retry 3 assembleDebug
+        run: cd android && chmod +x gradlew && ./gradlew --no-daemon --max-workers=2 assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: engineering-project-manager-debug-apk
